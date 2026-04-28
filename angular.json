@@ -23,7 +23,13 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/assets/css/slick.css",
+              "src/assets/css/magnific-popup.css",
+              "src/assets/css/animate.min.css",
+              "src/assets/css/hover-min.css",
+              "src/assets/css/styles.css",
+              "src/assets/css/adaptive.css"
             ],
             "scripts": []
           },

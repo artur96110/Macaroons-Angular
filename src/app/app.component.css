@@ -1,0 +1,1728 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: gilroy-bold;
+  src: url("../assets/fonts/gilroy-bold.ttf");
+}
+
+@font-face {
+  font-family: gilroy-ExtaBold;
+  src: url("../assets/fonts/Gilroy-ExtraBold.otf");
+}
+
+@font-face {
+  font-family: gilroy-medium;
+  src: url("../assets/fonts/gilroy-medium.ttf");
+}
+
+@font-face {
+  font-family: gilroy-regular;
+  src: url("../assets/fonts/gilroy-regular.ttf");
+}
+
+@font-face {
+  font-family: Tavolga-free;
+  src: url("../assets/fonts/Ivan Petrov - Tavolga Free.ttf");
+}
+
+.container {
+  padding: 0 15px;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+.header {
+  background-color: #eba8b1; /* фон из макета */
+  padding: 38px 0 29px 0;
+}
+
+/* --- Фиксированный хедер --- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #eba8b1; /* фон из макета */
+  transition: box-shadow 0.3s ease;
+}
+
+/* Чтобы контент не прятался под хедер */
+body {
+  padding-top: 120px; /* высота хедера */
+  background-color: #eba8b1; /* добавляем тот же цвет фона, чтобы не было белой полосы */
+}
+
+/* Тень при прокрутке вниз */
+.header.scrolled {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.header .container {
+  max-width: 1200px;
+  margin: 15px auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Меню */
+.nav {
+  margin-left: 233px;
+  margin-right: 329px;
+  display: flex;
+  gap: 40px; /* расстояние между пунктами */
+
+}
+
+.nav a {
+  position: relative; /* Контекст для ::after */
+  display: inline-block; /* Чтобы ширина = ширине текста */
+  font-family: gilroy-medium, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: rgb(75, 30, 41);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px; /* Расстояние от текста до линии */
+  width: 100%;
+  height: 2px; /* Толщина линии */
+  background-color: rgb(75, 30, 41);
+  transform: scaleX(0); /* Скрыто по умолчанию */
+  transform-origin: left;
+  transition: transform 0.3s ease; /* Плавное появление */
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav .active::after {
+  transform: scaleX(1);
+}
+
+/* Телефон */
+.header .phone {
+  font-family: gilroy-bold, sans-serif;
+  font-size: 16px;
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+
+/* --- HERO --- */
+.hero {
+  background: #eba8b1;
+  padding: 80px 0 110px;
+  overflow: hidden;
+}
+
+.hero .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-left {
+  max-width: 580px;
+
+}
+
+.hero-title {
+  font-family: Tavolga-free, serif;
+  font-size: 55px;
+  line-height: 1;
+  color: rgb(255, 255, 255);
+  width: 582px;
+}
+
+
+.hero-text {
+  font-family: Tavolga-free, sans-serif;
+  font-size: 18px;
+  line-height: 1.389;
+  opacity: .95;
+  max-width: 354px;
+  margin-top: 59px;
+  margin-bottom: 80px;
+  color: rgb(255, 255, 255);
+
+}
+
+.hero-btn {
+  display: inline-block;
+  cursor: pointer;
+  padding: 22px 41px;
+  border-radius: 999px;
+  font-family: gilroy-bold, sans-serif;
+  text-decoration: none;
+  background-image: -moz-linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%);
+  background-image: -webkit-linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%);
+  background-image: -ms-linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%);
+  font-size: 18px;
+  color: rgb(255, 255, 255);
+  border: none;
+  transition: transform 0.2s ease,
+  box-shadow 0.4s ease-in-out,
+  opacity 0.2s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 9px 1px rgba(130, 19, 40, 0.5);
+
+}
+
+.hero-btn:active {
+  transform: none;
+  opacity: .9;
+}
+
+.hero-right {
+  position: relative;
+  right: 92px;
+  /* точка старта кругов */
+  --cx: 50%; /* по X (в % ширины .hero-right) */
+  --cy: 50%; /* по Y (в % высоты .hero-right) */
+  --size: 300px; /* базовый диаметр круга */
+  --stroke: 1px; /* толщина линии */
+  --color: #4B1E29FF;
+  --dur: 2s;
+  --pair-gap: 0.59s;
+  display: grid;
+  place-items: center;
+}
+
+/* чтобы кольца были позади картинки */
+.hero-image {
+  position: relative;
+  z-index: 2;
+}
+
+/* два кольца, сдвинутые по времени */
+.hero-right::before,
+.hero-right::after {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border: var(--stroke) solid var(--color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: hero-pulse var(--dur) ease-out infinite;
+}
+
+
+.hero-right::after {
+  animation-delay: var(--pair-gap);
+}
+
+/* ~одновременно */
+
+@keyframes hero-pulse {
+  0% {
+    transform: scale(.7);
+    opacity: .7;
+  }
+  70% {
+    opacity: .15;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.hero-image {
+  display: block;
+  width: 529px;
+  height: auto;
+}
+
+/* MAIN */
+.main_macaroon {
+  background-color: #ffefef;
+  padding: 120px 0;
+}
+
+.main_macaroon .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Верхняя часть */
+.main-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-info {
+  max-width: 475px;
+}
+
+.main-title {
+  font-size: 45px;
+  font-family: Tavolga-Free, sans-serif;
+  color: rgb(51, 25, 7);
+  line-height: 1.222;
+  margin-bottom: 60px;
+}
+
+.main-info-text {
+  font-size: 18px;
+  font-family: gilroy-regular, sans-serif;
+  color: rgb(51, 25, 7);
+  line-height: 1.556;
+  width: 403px;
+  padding-bottom: 88px;
+}
+
+.main-img img {
+  display: block;
+  width: 520px;
+  height: auto;
+}
+
+/* Нижняя часть */
+.main-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 колонки, делятся равномерно */
+  gap: 40px 86px; /* строки и колонки */
+  align-items: start;
+}
+
+.main-items {
+  text-align: left;
+  max-width: 260px; /* ограничиваем, чтобы текст не растягивался слишком сильно */
+}
+
+/* остальное без изменений */
+.circle {
+  width: 70px;
+  height: 70px;
+  background-color: rgb(130, 19, 40);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.main-items:hover .circle {
+  background-color: rgb(235, 168, 177);
+}
+
+.main-items:hover .numbers {
+  color: rgb(130, 19, 40);
+}
+
+.numbers {
+  font-family: gilroy-ExtaBold, sans-serif;
+  color: #fff;
+  font-size: 60px;
+  text-align: center;
+  margin-top: 29px;
+  transition: color 0.3s ease;
+}
+
+.title-products {
+  font-family: gilroy-ExtaBold, sans-serif;
+  font-size: 20px;
+  margin-bottom: 22px;
+  color: rgb(51, 25, 7);
+  cursor: pointer;
+}
+
+.products-info-text {
+  font-family: gilroy-medium, sans-serif;
+  font-size: 15px;
+  line-height: 1.333;
+  color: rgb(51, 25, 7);
+  width: 222px;
+  cursor: pointer;
+}
+
+
+/* Menu */
+.menu {
+  background: #eba8b1;
+  padding: 120px 0;
+}
+
+.menu .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.menu-title {
+  font-family: Tavolga-free, serif;
+  font-size: 45px;
+  line-height: 1.2;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 142px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 равные колонки */
+  gap: 29px;
+  align-items: end;
+  justify-items: center; /* центрируем карточки в колонке */
+}
+
+/* карточка */
+.menu-card {
+  position: relative;
+  text-align: center;
+  padding: 80px 20px 28px;
+  border: 2px solid rgba(255, 255, 255, .6);
+  border-radius: 20px;
+  transition: box-shadow .25s ease, transform .2s ease;
+  max-width: 263px; /* ограничиваем ширину карточки */
+  width: 100%;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+}
+
+.menu-photo {
+  width: 160px;
+  height: 120px;
+  object-fit: contain;
+  object-position: center;
+  background-color: transparent; /* чтобы фон оставался розовым */
+}
+
+.menu-card:hover .menu-photo {
+  transform: translateX(-50%) scale(1.05);
+}
+
+.menu-name {
+  font-family: "Tavolga Free", sans-serif;
+  font-size: 18px;
+  color: #fff;
+  margin: 48px 0 26px;
+}
+
+/* цена/шт + футер */
+.menu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.menu-price {
+  display: flex;
+  flex-direction: column;
+  font-family: gilroy-regular, sans-serif;
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.4;
+}
+
+/* кнопка */
+.menu-btn {
+  border: none;
+  cursor: pointer;
+  padding: 19px 22px;
+  border-radius: 999px;
+  font-family: gilroy-bold, sans-serif;
+  font-size: 16px;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(168, 59, 59, .35);
+  transition: transform .2s ease, box-shadow .4s ease-in-out, opacity .2s ease;
+  background: linear-gradient(180deg, #71081e 0%, #d7485c 100%);
+}
+
+.menu-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 9px 1px rgba(130, 19, 40, .5);
+}
+
+.menu-btn:active {
+  transform: none;
+  opacity: .9;
+}
+
+
+/* Order */
+.order {
+  background: #ffefef;
+  padding: 97px 0 120px;
+}
+
+/* Две колонки */
+.order__wrap.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 408px 1fr; /* слева картинка, справа контент */
+  column-gap: 161px;
+}
+
+.order__wrap {
+  position: relative;
+}
+
+/* Левая колонка */
+.order__left {
+  position: relative;
+  min-height: 520px;
+}
+
+.order__macarons {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 71px;
+}
+
+.order__berry {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+
+  /* параметры анимации */
+  --amp: 12px; /* амплитуда "качания" */
+  animation: floatY 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ключевые кадры: вверх-вниз, с учетом поворота */
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(-1 * var(--amp)));
+  }
+}
+
+.order__berry--top {
+  left: -19px;
+  top: 45px;
+  width: 82px;
+  --amp: 14px;
+  animation-duration: 3s;
+}
+
+.order__berry--bottom {
+  top: 470px;
+  width: 50px;
+  right: -561px;
+  bottom: 10px;
+  --amp: 10px;
+  animation-duration: 2s;
+}
+
+/* Правая колонка*/
+
+.order__title {
+  font-family: Tavolga-free, serif;
+  font-size: 45px;
+  line-height: 1.15;
+  color: rgb(51, 25, 7);
+  margin: 0 0 40px;
+  text-align: left;
+}
+
+.order__text {
+  max-width: 402px;
+  font-family: gilroy-regular, sans-serif;
+  color: rgb(51, 25, 7);
+  margin: 0 0 48px;
+  font-size: 18px;
+  line-height: 1.556;
+}
+
+/* Форма — узкая колонка, круглые поля с бордовым контуром */
+.order__form {
+  width: 296px;
+}
+
+.order__label {
+  display: block;
+  font-family: gilroy-bold, sans-serif;
+  color: rgb(18, 10, 6);
+  margin: 48px 0 40px;
+  font-size: 18px;
+}
+
+.order__input {
+  width: 100%;
+  height: 60px;
+  border-radius: 30px;
+  border: 1px solid #821328FF;
+  background: #ffefef;
+  padding: 0 22px;
+  font-family: gilroy-bold, sans-serif;
+  outline: none;
+  margin-top: 21px;
+  font-size: 15px;
+}
+
+.order__input::placeholder {
+  color: #760c22;
+}
+
+.order__btn {
+  border-radius: 30px;
+  border: none;
+  color: #fff;
+  font-family: gilroy-bold, sans-serif;
+  cursor: pointer;
+  margin-top: -21px;
+  transition: transform .15s ease, box-shadow .2s ease;
+  background-image: -moz-linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%);
+  background-image: -webkit-linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%);
+  background-image: -ms-linear-gradient(90deg, rgb(113, 8, 30) 0%, rgb(215, 72, 92) 100%);
+  width: 295px;
+  height: 61px;
+  font-size: 18px;
+}
+
+
+.order__btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 12px rgba(130, 19, 40, .60) inset;
+}
+
+/* footer */
+.footer {
+  background: #c0707c;
+  padding: 73px 0 61px 0;
+  color: #fff;
+}
+
+.footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer__wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ЛЕВАЯ ЧАСТЬ */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  justify-content: space-between;
+}
+
+.footer__copy {
+  font-family: gilroy-regular, sans-serif;
+  font-size: 12px;
+  color: rgb(227, 172, 180);
+}
+
+/* ЦЕНТР */
+.footer__insta {
+  justify-self: center; /* оставить, если у тебя grid */
+  display: flex; /* <-- было inline-flex */
+  flex-direction: column; /* текст под иконкой */
+  align-items: center;
+  gap: 15px; /* расстояние между иконкой и текстом */
+  text-decoration: none;
+  color: #fff;
+  font-family: gilroy-bold, sans-serif;
+  font-size: 16px;
+}
+
+
+.footer__insta span {
+  display: block;
+  text-align: center;
+}
+
+/* ПРАВАЯ ЧАСТЬ */
+.footer__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer__phone {
+  font-family: gilroy-bold, sans-serif;
+  text-decoration: none;
+  font-size: 16px;
+  color: rgb(255, 255, 255)
+}
+
+
+/* Подарок */
+.gift-fab {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  right: calc(20px + env(safe-area-inset-right));
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(180deg, #d55261 0%, #821328 100%);
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.gift-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12.6px 2.4px rgba(130, 19, 40, 0.5);
+}
+
+/* иконка внутри круга */
+.gift-fab__icon {
+  width: 53px;
+  height: 52px;
+  pointer-events: none;
+}
+
+/* всплывающая плашка */
+.gift-fab__bubble {
+  position: absolute;
+  right: calc(100% + 14px); /* чуть дальше от кнопки */
+  bottom: 50%;
+  transform: translateY(90%) translateX(8px); /* слегка сдвинута внутрь */
+  padding: 14px 18px;
+  color: rgb(119, 10, 29);
+  white-space: nowrap;
+  font-family: gilroy-medium, sans-serif;
+  font-size: 15px;
+  line-height: 1.33;
+  background-color: rgb(254, 239, 238);
+  border: 2px solid rgb(119, 10, 29);
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
+
+  /* скрыта по умолчанию */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .4s ease;
+}
+
+.gift-fab__bubble span {
+  display: block;
+}
+
+.gift-fab__bubble::after {
+  content: "";
+  position: absolute;
+  right: -16px; /* насколько будет выступать */
+  top: 50%;
+  transform: translateY(-50%);
+  border: 8px solid transparent; /* прозрачные стороны */
+  border-left-color: rgb(254, 239, 238); /* фон плашки */
+
+}
+
+.gift-fab__bubble::before {
+  content: "";
+  position: absolute;
+  right: -18px; /* чуть дальше, чтобы создать рамку */
+  top: 50%;
+  transform: translateY(-50%);
+  border: 9px solid transparent;
+  border-left-color: rgb(119, 10, 29); /* рамка */
+}
+
+/* показ плашки при наведении */
+.gift-fab:hover .gift-fab__bubble,
+.gift-fab:focus-visible .gift-fab__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(50%) translateX(0); /* сдвиг в сторону */
+}
+
+.menu_header {
+  display: none
+}
+
+/* бургер */
+
+.burger {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+  width: 50px;
+  gap: 8px;
+  padding: 5px;
+
+}
+
+.burger figure {
+  width: 100%;
+  height: 2px;
+  background: #821328;
+  margin: 0;
+}
+
+/* ---- Ошибки ---- */
+.error-text {
+  color: red;
+  font-size: 13px;
+  margin-top: 6px;
+  font-family: gilroy-regular, sans-serif;
+}
+
+/* ---- Лоадер ---- */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 239, 239, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loader {
+  width: 70px;
+  height: 70px;
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #d7485c;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---- Блок "спасибо за заказ" ---- */
+.order__success {
+  width: 296px;
+  height: 250px;
+  background: #ffefef;
+  border-radius: 20px;
+  font-family: gilroy-bold, sans-serif;
+  color: #821328;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* Слайдер товаров */
+.menu-slider {
+  margin-top: 60px;
+}
+
+.menu-slider .slick-track {
+  display: flex;
+  align-items: stretch;
+}
+
+.menu-card {
+  margin: 0 15px;
+  flex: 1 0 auto;
+}
+
+.menu-photo {
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+.menu-photo {
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+.menu-card img {
+  max-height: 180px;
+}
+
+
+/* --- Слайдер макарунов --- */
+
+.menu-slider .slick-track {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.menu-slider .slick-slide {
+  display: flex !important;
+  height: auto !important;
+}
+
+
+/* --- Карточка товара --- */
+.menu-card {
+  position: relative;
+  max-width: 263px;
+  min-height: 229px;
+  width: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  padding: 70px 18px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* --- Фото макаруна --- */
+.menu-photo {
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 120px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  z-index: 2;
+}
+
+.menu-card:hover .menu-photo {
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* --- Название и низ карточки --- */
+.menu-name {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  text-align: center;
+}
+
+.menu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+/* --- Кастомные стрелки slick --- */
+.slick-prev,
+.slick-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 5;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5)); /* видимость на светлом фоне */
+}
+
+/* убираем дефолтные иконки slick */
+.slick-prev:before,
+.slick-next:before {
+  display: none;
+}
+
+.menu-slider .slick-list {
+  overflow: hidden !important; /* снова скрываем лишние карточки */
+  padding-top: 50px; /* добавляем “воздух” сверху для вылезающих макарунов */
+}
+
+.menu-slider .slick-track {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+
+/* --- Настройки Magnific Popup --- */
+
+/* Ограничиваем размер изображений */
+.mfp-img {
+  display: block;
+  margin: 0 auto;
+  max-width: 90vw;   /* 90% ширины окна */
+  max-height: 90vh;  /* 90% высоты окна */
+  width: auto;
+  height: auto;
+}
+
+/* Центрирование и фоновый цвет для красоты */
+img.mfp-img {
+  background-color: #fff; /* можно поменять фон под макаруны */
+  border-radius: 10px;
+}
+
+/* Убираем лишние отступы */
+.mfp-figure:after {
+  display: none;
+}
+
+/* Скрываем серый бокс вокруг */
+.mfp-content {
+  max-width: none;
+}
+
+
+.burger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/*1024-1229*/
+@media screen and (max-width: 1229px) {
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .menu-slider .slick-slide {
+    display: block !important; /* возвращаем стандарт slick */
+    height: auto !important;   /* сохраняем адаптивную высоту */
+  }
+
+
+  .header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap; /* чтобы ничего не падало вниз */
+    gap: 20px;
+    min-width: 0; /* важно! позволяет flex-элементам сжиматься */
+  }
+
+  .nav {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex: 1; /* меню занимает свободное пространство */
+    min-width: 0; /* разрешаем сжиматься */
+  }
+
+  .nav a {
+    white-space: nowrap; /* ссылки не переносятся по словам */
+  }
+
+  .phone {
+    flex-shrink: 0; /* телефон не сжимается */
+    white-space: nowrap; /* номер целиком в строке */
+  }
+
+  /*.main-bottom {*/
+  /*    grid-template-columns: repeat(2, 1fr); !* теперь 2 в ряд *!*/
+  /*    column-gap: 40px;*/
+  /*    row-gap: 50px;*/
+  /*    justify-items: center; !* выравниваем по центру *!*/
+  /*}*/
+
+  /*.menu-grid {*/
+  /*    grid-template-columns: repeat(2, 1fr); !* по 2 в ряд *!*/
+  /*}*/
+
+  /*.menu-grid {*/
+  /*    gap: 91px;*/
+  /*}*/
+
+  .order__wrap.container {
+    column-gap: 61px;
+  }
+
+  .gift-fab {
+    display: none;
+  }
+
+  .main-img img {
+    width: 452px;
+  }
+}
+
+/*768-1023*/
+@media screen and (max-width: 1023px) {
+  .header .container {
+    justify-content: space-between; /* логотип слева, меню по центру */
+  }
+
+  .nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 15px; /* уменьшаем шрифт */
+  }
+
+  .logo img {
+    max-width: 120px; /* уменьшаем логотип */
+    height: auto;
+  }
+
+  .hero__container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+  }
+
+  .hero-right {
+    position: relative;
+    right: 0; /* убираем сдвиг */
+    width: 100%;
+    min-height: 300px; /* блок сам растянется под картинку */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(-420px);
+    bottom: -137px;
+  }
+
+  .hero-left {
+    margin-bottom: 301px;
+  }
+
+  .hero-text {
+    margin: 71px 0 38px;
+  }
+
+  .hero-image {
+    position: relative; /* остаётся в потоке, не absolute */
+    max-width: 520px;
+    height: auto;
+
+    .hero-btn {
+      padding: 22px 41px;
+
+
+    }
+
+  }
+
+  .main-top {
+    flex-direction: column; /* картинка уходит вниз */
+    text-align: center;
+  }
+
+  .main-info {
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .main-title {
+    font-size: 45px;
+    max-width: 480px;
+    margin: 0 auto;
+
+  }
+
+  .main-info-text {
+    width: 100%;
+    max-width: 677px;
+    margin-top: 60px;
+    padding-bottom: 0;
+  }
+
+  .main-img img {
+    width: 400px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-bottom: 88px;
+  }
+
+  .main-bottom {
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+    gap: 40px;
+    justify-items: center;
+  }
+
+  .main-items {
+    text-align: center;
+    max-width: 300px;
+  }
+
+  .circle {
+    margin: 0 auto;
+  }
+
+  .title-products {
+    margin-top: 6px;
+    margin-bottom: 20px;
+  }
+
+  .products-info-text {
+    max-width: 217px;
+  }
+
+  .menu {
+    padding: 120px 106px;
+  }
+
+  .menu-title {
+    font-size: 45px;
+    margin-bottom: 142px;
+  }
+
+  /*.menu-grid {*/
+  /*    grid-template-columns: repeat(2, 1fr); !* 2 колонки *!*/
+  /*    gap: 140px 29px;*/
+  /*    justify-items: center; !* карточки по центру *!*/
+  /*}*/
+
+  .menu-card {
+    max-width: 260px; /* фиксируем как на десктопе */
+    width: auto; /* убираем растяжение */
+    padding: 70px 20px 28px;
+  }
+
+  .menu-photo {
+    width: 160px;
+    top: -50px;
+  }
+
+  .order {
+    padding: 120px 19px 120px;
+  }
+
+  .order__wrap.container {
+    grid-template-columns: 406px 1fr; /* уже левая колонка */
+    column-gap: 24px; /* меньший зазор между колонками */
+    align-items: end;
+  }
+
+  .order__title {
+    font-size: 45px;
+    max-width: 407px;
+    margin-bottom: 40px;
+  }
+
+  .order__left { /* картинка */
+    position: relative;
+    display: flex; /* включаем flex */
+    justify-content: center; /* центр по горизонтали */
+    align-items: flex-end; /* прижимает картинку вниз */
+    order: 2; /* отправляем вправо */
+    bottom: -90px;
+    justify-self: start;
+  }
+
+  .order__right { /* текст и форма */
+    order: 1; /* оставляем слева */
+    justify-self: end;
+  }
+
+  .order__text {
+    font-size: 18px;
+    margin-bottom: 48px;
+  }
+
+  .order__form {
+    max-width: 300px;
+  }
+
+  .order__macarons {
+    width: 352px;
+    margin: 0;
+    transform: translateX(-65px);
+  }
+
+  .order__berry--top {
+    top: 73px;
+    left: -74px;
+    width: 72px;
+  }
+
+  .order__berry--bottom {
+    bottom: 0;
+    right: 150px;
+    width: 50px;
+    top: -49px;
+  }
+}
+
+
+@media screen and (max-width: 904px) {
+  .phone {
+    display: none;
+  }
+
+
+}
+
+
+/* мобильный 375–767 */
+@media (max-width: 767px) {
+  .menu_header {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffefef;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .menu_header ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+  }
+
+  .menu_header a {
+    font-size: 22px;
+    font-weight: 500;
+    color: #3d3d3d;
+    text-decoration: none;
+  }
+
+  .menu_header.open {
+    display: flex;
+  }
+
+  /* крестик */
+  .menu_header .close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #3d3d3d;
+  }
+
+  .nav, .phone {
+    display: none; /* прячем обычное меню */
+  }
+
+  .burger {
+    display: flex; /* показываем бургер */
+  }
+
+  .hero {
+    padding: 40px 0 43px;
+    text-align: center;
+  }
+
+  .hero .container {
+    flex-direction: column; /* картинка под текстом */
+  }
+
+  .hero-left {
+    max-width: 100%;
+    min-width: 0; /* важно, чтобы текст мог сжиматься */
+    margin-bottom: 0;
+  }
+
+  .hero-title {
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 24px;
+    width: 100%;
+    max-width: 26ch; /* комфортная длина строки */
+    white-space: normal;
+    overflow-wrap: anywhere; /* перенос длинных слов */
+  }
+
+  .hero-text {
+    margin: 0 auto 28px;
+  }
+
+
+  .hero-right {
+    position: relative;
+    right: 0;
+    --size: 180px; /* меньше кольца на мобиле */
+    left: 429px;
+    bottom: 5px;
+
+  }
+
+  .hero-image {
+    width: 250px; /* как на твоём примере */
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .main_macaroon {
+    padding: 100px 0 100px;
+    text-align: center;
+  }
+
+  .main-top {
+    flex-direction: column; /* текст и картинка в колонку */
+    align-items: center;
+  }
+
+  .main-info {
+    max-width: 100%;
+  }
+
+  .main-title {
+    margin-bottom: 40px;
+    font-size: 30px;
+    color: rgb(51, 25, 7);
+    line-height: 1.167;
+    text-align: center;
+
+  }
+
+  .main-info-text {
+    font-size: 15px;
+    line-height: 1.5;
+    width: 100%;
+    max-width: 330px;
+    padding-bottom: 20px;
+    margin: 0 auto;
+  }
+
+  .main-img img {
+    width: 90%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+  }
+
+  /* нижняя часть (преимущества) */
+  .main-bottom {
+    grid-template-columns: 1fr 1fr; /* 2 карточки в ряд */
+    gap: 25px 20px;
+    margin-top: 40px;
+  }
+
+  .main-items {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .circle {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 10px;
+  }
+
+  .numbers {
+    font-size: 36px;
+    margin-top: 12px;
+  }
+
+  .title-products {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .products-info-text {
+    font-size: 13px;
+    width: auto;
+  }
+
+  .menu {
+    padding: 100px 0 100px;
+  }
+
+  .menu-title {
+    font-size: 26px;
+    margin-bottom: 70px;
+  }
+
+  /*.menu-grid {*/
+  /*    grid-template-columns: 1fr; !* карточки в одну колонку *!*/
+  /*    gap: 87px;*/
+  /*    justify-items: center;*/
+  /*}*/
+
+  .menu-card {
+    max-width: 260px;
+    padding: 47px 17px 27px; /* уменьшаем верхний отступ */
+  }
+
+  .menu-price span {
+    white-space: nowrap; /* запрет переноса внутри строки */
+  }
+
+  .menu-photo {
+    width: 120px !important; /* уменьшаем иконку */
+    height: auto !important; /* сохраняем пропорции */
+    top: -40px; /* поднимаем ближе */
+  }
+
+  .menu-name {
+    margin: 49px -22px 26px;
+    font-size: 18px;
+  }
+
+  .menu-footer {
+    display: flex;
+    align-items: center; /* выравниваем блок цены и кнопку по центру */
+    justify-content: space-between;
+    gap: 36px;
+  }
+
+  .menu-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* выравнивание по левому краю */
+    line-height: 1.3;
+  }
+
+
+  .menu-btn {
+    width: 130px;
+    height: 50px;
+    font-size: 16px;
+    text-align: center;
+    padding: 15px 20px;
+  }
+
+
+  .order {
+    padding: 100px 0 77px;
+    text-align: center; /* центрируем контент */
+  }
+
+  .order__wrap.container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .order__right {
+    order: 1;
+    justify-self: center; /* центрируем форму */
+    width: 95%;
+    max-width: 340px; /* ограничиваем ширину формы */
+    text-align: center; /* выравниваем внутренний текст */
+  }
+
+  .order__form {
+    margin: 0 auto; /* форма строго по центру */
+  }
+
+
+  .order__title {
+    margin-bottom: 44px;
+    text-align: left;
+    font-size: 30px;
+    color: rgb(51, 25, 7);
+  }
+
+  .order__text {
+    margin: 0 auto 35px;
+    max-width: 338px;
+    text-align: left;
+    font-size: 16px;
+    color: rgb(51, 25, 7);
+    line-height: 1.437;
+  }
+
+
+  .order__label {
+    font-size: 16px;
+    margin: 25px 0 15px;
+    text-align: left;
+  }
+
+
+  .order__btn {
+    width: 100%;
+    max-width: 320px;
+    height: 55px;
+    font-size: 16px;
+    margin-top: 0;
+  }
+
+
+  .order__macarons {
+    display: none;
+  }
+
+  /* показываем только верхнюю ягоду */
+  .order__berry--bottom {
+    display: none;
+  }
+
+  .order__berry--top {
+    left: auto;
+    right: 16px;
+    top: -2px;
+    width: 72px;
+  }
+
+  .footer__wrap {
+    display: grid;
+    grid-template-areas:
+      "logo"
+      "phone"
+      "insta"
+      "copy";
+    gap: 40px;
+    justify-items: center; /* центрируем все блоки по горизонтали */
+    text-align: center; /* текст внутри тоже по центру */
+    justify-content: center;
+  }
+
+  .footer__brand {
+    display: contents;
+  }
+
+  /* «разрываем» внутренний flex */
+  .footer__brand .logo {
+    grid-area: logo;
+  }
+
+  .footer__right {
+    grid-area: phone;
+  }
+
+  .footer__insta {
+    grid-area: insta;
+  }
+
+  .footer__brand .footer__copy {
+    grid-area: copy;
+  }
+}
+
+/* --- Адаптив для слайдера Macaroons (1024–1229px) --- */
+@media (max-width: 1229px) {
+  .menu-slider {
+    overflow: visible;
+    position: relative;
+    padding: 0 20px; /* чуть меньше отступы */
+  }
+
+  .menu-slider .slick-slide {
+    padding: 0 15px; /* равномерный промежуток между карточками */
+  }
+
+  .menu-card {
+    max-width: 360px; /* чуть шире — чтобы 2 карточки занимали центр */
+    min-height: 230px;
+    padding: 60px 25px 25px;
+    margin: 0 auto;
+  }
+
+  .menu-photo {
+    width: 150px;
+    height: 115px;
+    top: -38px;
+  }
+
+  .slick-prev,
+  .slick-next {
+    width: 40px;
+    height: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 5;
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.4));
+  }
+
+  .slick-prev { left: -15px; }   /* слегка наружу */
+  .slick-next { right: -15px; }
+
+
+}
+
+
+@media (max-width: 767px) {
+  .menu-slider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible !important; /* чтобы макарун не обрезался */
+  }
+
+  /* slick внутри не должен тянуть ширину больше экрана */
+  .menu-slider .slick-track {
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .menu-slider .slick-slide {
+    display: flex !important;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  /* стрелки видимы и ближе к карточке */
+  .slick-prev,
+  .slick-next {
+    width: 32px;
+    height: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.4));
+    opacity: 1;
+  }
+
+  .slick-prev {
+    left: 5px; /* ближе к краю карточки */
+  }
+
+  .slick-next {
+    right: 5px;
+  }
+
+  /* карточка по центру */
+  .menu-card {
+    margin: 0 auto;
+  }
+}

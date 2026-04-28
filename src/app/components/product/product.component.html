@@ -1,0 +1,23 @@
+<article class="menu-card wow animate__zoomIn" data-wow-delay="0.2s">
+  <a [href]="product.image" class="popup-link">
+    <img [src]="product.image" [alt]="product.alt" class="menu-photo">
+  </a>
+
+  <h3 class="menu-name">{{ product.name }}</h3>
+
+  <div class="menu-footer">
+    <div class="menu-price">
+      <span>{{ product.amount }}</span>
+      <span>{{ product.price | currency:'RUB':'symbol':'1.2-2':'ru' }}</span>
+    </div>
+
+    <button
+      class="menu-btn"
+      appButtonEffect
+      [background]="'linear-gradient(90deg, #71081e, #d7485c)'"
+      [hoverBackground]="'linear-gradient(90deg, #d7485c, #71081e)'"
+      (click)="addProduct()">
+      Заказать
+    </button>
+  </div>
+</article>
