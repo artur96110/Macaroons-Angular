@@ -1,666 +1,622 @@
-/*1024-1229*/
+/* ===================== 1024–1229 ===================== */
 @media screen and (max-width: 1229px) {
-    .container {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-
-
-
-
-    .header .container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: nowrap; /* чтобы ничего не падало вниз */
-        gap: 20px;
-        min-width: 0; /* важно! позволяет flex-элементам сжиматься */
-    }
-
-    .nav {
-        display: flex;
-        gap: 20px;
-        justify-content: center;
-        flex: 1; /* меню занимает свободное пространство */
-        min-width: 0; /* разрешаем сжиматься */
-    }
-
-    .nav a {
-        white-space: nowrap; /* ссылки не переносятся по словам */
-    }
-
-    .phone {
-        flex-shrink: 0; /* телефон не сжимается */
-        white-space: nowrap; /* номер целиком в строке */
-    }
-
-    /*.main-bottom {*/
-    /*    grid-template-columns: repeat(2, 1fr); !* теперь 2 в ряд *!*/
-    /*    column-gap: 40px;*/
-    /*    row-gap: 50px;*/
-    /*    justify-items: center; !* выравниваем по центру *!*/
-    /*}*/
-
-    /*.menu-grid {*/
-    /*    grid-template-columns: repeat(2, 1fr); !* по 2 в ряд *!*/
-    /*}*/
-
-    /*.menu-grid {*/
-    /*    gap: 91px;*/
-    /*}*/
-
-    .order__wrap.container {
-        column-gap: 61px;
-    }
-
-    .gift-fab {
-        display: none;
-    }
-
-    .main-img img {
-        width: 452px;
-    }
-}
-
-/*768-1023*/
-@media screen and (max-width: 1023px) {
-    .header .container {
-        justify-content: space-between; /* логотип слева, меню по центру */
-    }
-
-    .nav {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        gap: 40px;
-        font-size: 15px; /* уменьшаем шрифт */
-    }
-
-    .logo img {
-        max-width: 120px; /* уменьшаем логотип */
-        height: auto;
-    }
-
-    .hero__container {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-
-    }
-
-    .hero-right {
-        position: relative;
-        right: 0; /* убираем сдвиг */
-        width: 100%;
-        min-height: 300px; /* блок сам растянется под картинку */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        transform: translateX(-420px);
-        bottom: -137px;
-    }
-
-    .hero-left {
-        margin-bottom: 301px;
-    }
-
-    .hero-text {
-        margin: 71px 0 38px;
-    }
-
-    .hero-image {
-        position: relative; /* остаётся в потоке, не absolute */
-        max-width: 520px;
-        height: auto;
-
-        .hero-btn {
-            padding: 22px 41px;
-
-
-        }
-
-    }
-
-    .main-top {
-        flex-direction: column; /* картинка уходит вниз */
-        text-align: center;
-    }
-
-    .main-info {
-        max-width: 100%;
-        margin-bottom: 40px;
-    }
-
-    .main-title {
-        font-size: 45px;
-        max-width: 480px;
-        margin: 0 auto;
-
-    }
-
-    .main-info-text {
-        width: 100%;
-        max-width: 677px;
-        margin-top: 60px;
-        padding-bottom: 0;
-    }
-
-    .main-img img {
-        width: 400px;
-        max-width: 100%;
-        margin: 0 auto;
-        padding-bottom: 88px;
-    }
-
-    .main-bottom {
-        grid-template-columns: repeat(2, 1fr); /* 2 колонки */
-        gap: 40px;
-        justify-items: center;
-    }
-
-    .main-items {
-        text-align: center;
-        max-width: 300px;
-    }
-
-    .circle {
-        margin: 0 auto;
-    }
-
-    .title-products {
-        margin-top: 6px;
-        margin-bottom: 20px;
-    }
-
-    .products-info-text {
-        max-width: 217px;
-    }
-
-    .menu {
-        padding: 120px 106px;
-    }
-
-    .menu-title {
-        font-size: 45px;
-        margin-bottom: 142px;
-    }
-
-    /*.menu-grid {*/
-    /*    grid-template-columns: repeat(2, 1fr); !* 2 колонки *!*/
-    /*    gap: 140px 29px;*/
-    /*    justify-items: center; !* карточки по центру *!*/
-    /*}*/
-
-    .menu-card {
-        max-width: 260px; /* фиксируем как на десктопе */
-        width: auto; /* убираем растяжение */
-        padding: 70px 20px 28px;
-    }
-
-    .menu-photo {
-        width: 160px;
-        top: -50px;
-    }
-
-    .order {
-        padding: 120px 19px 120px;
-    }
-
-    .order__wrap.container {
-        grid-template-columns: 406px 1fr; /* уже левая колонка */
-        column-gap: 24px; /* меньший зазор между колонками */
-        align-items: end;
-    }
-
-    .order__title {
-        font-size: 45px;
-        max-width: 407px;
-        margin-bottom: 40px;
-    }
-
-    .order__left { /* картинка */
-        position: relative;
-        display: flex; /* включаем flex */
-        justify-content: center; /* центр по горизонтали */
-        align-items: flex-end; /* прижимает картинку вниз */
-        order: 2; /* отправляем вправо */
-        bottom: -90px;
-        justify-self: start;
-    }
-
-    .order__right { /* текст и форма */
-        order: 1; /* оставляем слева */
-        justify-self: end;
-    }
-
-    .order__text {
-        font-size: 18px;
-        margin-bottom: 48px;
-    }
-
-    .order__form {
-        max-width: 300px;
-    }
-
-    .order__macarons {
-        width: 352px;
-        margin: 0;
-        transform: translateX(-65px);
-    }
-
-    .order__berry--top {
-        top: 73px;
-        left: -74px;
-        width: 72px;
-    }
-
-    .order__berry--bottom {
-        bottom: 0;
-        right: 150px;
-        width: 50px;
-        top: -49px;
-    }
-}
-
-
-@media screen and (max-width: 904px) {
-    .phone {
-        display: none;
-    }
-
-
-}
-
-
-/* мобильный 375–767 */
-@media (max-width: 767px) {
-    .menu_header {
-        display: none;
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        background: #ffefef;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-    }
-
-    .menu_header ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 25px;
-        text-align: center;
-    }
-
-    .menu_header a {
-        font-size: 22px;
-        font-weight: 500;
-        color: #3d3d3d;
-        text-decoration: none;
-    }
-
-    .menu_header.open {
-        display: flex;
-    }
-
-    /* крестик */
-    .menu_header .close {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        font-size: 28px;
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: #3d3d3d;
-    }
-
-    .nav, .phone {
-        display: none; /* прячем обычное меню */
-    }
-
-    .burger {
-        display: flex; /* показываем бургер */
-    }
-
-    .hero {
-        padding: 40px 0 43px;
-        text-align: center;
-    }
-
-    .hero .container {
-        flex-direction: column; /* картинка под текстом */
-    }
-
-    .hero-left {
-        max-width: 100%;
-        min-width: 0; /* важно, чтобы текст мог сжиматься */
-        margin-bottom: 0;
-    }
-
-    .hero-title {
-        font-size: 30px;
-        line-height: 1.25;
-        margin: 0 0 24px;
-        width: 100%;
-        max-width: 26ch; /* комфортная длина строки */
-        white-space: normal;
-        overflow-wrap: anywhere; /* перенос длинных слов */
-    }
-
-    .hero-text {
-        margin: 0 auto 28px;
-    }
-
-
-    .hero-right {
-        position: relative;
-        right: 0;
-        --size: 180px; /* меньше кольца на мобиле */
-        left: 429px;
-        bottom: 5px;
-
-    }
-
-    .hero-image {
-        width: 250px; /* как на твоём примере */
-        height: auto;
-        margin: 0 auto;
-    }
-
-    .main_macaroon {
-        padding: 100px 0 100px;
-        text-align: center;
-    }
-
-    .main-top {
-        flex-direction: column; /* текст и картинка в колонку */
-        align-items: center;
-    }
-
-    .main-info {
-        max-width: 100%;
-    }
-
-    .main-title {
-        margin-bottom: 40px;
-        font-size: 30px;
-        color: rgb(51, 25, 7);
-        line-height: 1.167;
-        text-align: center;
-
-    }
-
-    .main-info-text {
-        font-size: 15px;
-        line-height: 1.5;
-        width: 100%;
-        max-width: 330px;
-        padding-bottom: 20px;
-        margin: 0 auto;
-    }
-
-    .main-img img {
-        width: 90%;
-        max-width: 300px;
-        margin: 0 auto;
-        padding-bottom: 20px;
-    }
-
-    /* нижняя часть (преимущества) */
-    .main-bottom {
-        grid-template-columns: 1fr 1fr; /* 2 карточки в ряд */
-        gap: 25px 20px;
-        margin-top: 40px;
-    }
-
-    .main-items {
-        max-width: 100%;
-        text-align: center;
-    }
-
-    .circle {
-        width: 50px;
-        height: 50px;
-        margin: 0 auto 10px;
-    }
-
-    .numbers {
-        font-size: 36px;
-        margin-top: 12px;
-    }
-
-    .title-products {
-        font-size: 16px;
-        margin-bottom: 10px;
-    }
-
-    .products-info-text {
-        font-size: 13px;
-        width: auto;
-    }
-
-    .menu {
-        padding: 100px 0 100px;
-    }
-
-    .menu-title {
-        font-size: 26px;
-        margin-bottom: 70px;
-    }
-
-    /*.menu-grid {*/
-    /*    grid-template-columns: 1fr; !* карточки в одну колонку *!*/
-    /*    gap: 87px;*/
-    /*    justify-items: center;*/
-    /*}*/
-
-    .menu-card {
-        max-width: 260px;
-        padding: 47px 17px 27px; /* уменьшаем верхний отступ */
-    }
-
-    .menu-price span {
-        white-space: nowrap; /* запрет переноса внутри строки */
-    }
-
-    .menu-photo {
-        width: 120px !important; /* уменьшаем иконку */
-        height: auto !important; /* сохраняем пропорции */
-        top: -40px; /* поднимаем ближе */
-    }
-
-    .menu-name {
-        margin: 49px -22px 26px;
-        font-size: 18px;
-    }
-
-    .menu-footer {
-        display: flex;
-        align-items: center; /* выравниваем блок цены и кнопку по центру */
-        justify-content: space-between;
-        gap: 36px;
-    }
-
-    .menu-price {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start; /* выравнивание по левому краю */
-        line-height: 1.3;
-    }
-
-
-    .menu-btn {
-        width: 130px;
-        height: 50px;
-        font-size: 16px;
-        text-align: center;
-        padding: 15px 20px;
-    }
-
-
-    .order {
-        padding: 100px 0 77px;
-        text-align: center; /* центрируем контент */
-    }
-
-    .order__wrap.container {
-        display: flex;
-        justify-content: center;
-    }
-
-    .order__right {
-        order: 1;
-        justify-self: center; /* центрируем форму */
-        width: 95%;
-        max-width: 340px; /* ограничиваем ширину формы */
-        text-align: center; /* выравниваем внутренний текст */
-    }
-
-    .order__form {
-        margin: 0 auto; /* форма строго по центру */
-    }
-
-
-    .order__title {
-        margin-bottom: 44px;
-        text-align: left;
-        font-size: 30px;
-        color: rgb(51, 25, 7);
-    }
-
-    .order__text {
-        margin: 0 auto 35px;
-        max-width: 338px;
-        text-align: left;
-        font-size: 16px;
-        color: rgb(51, 25, 7);
-        line-height: 1.437;
-    }
-
-
-    .order__label {
-        font-size: 16px;
-        margin: 25px 0 15px;
-        text-align: left;
-    }
-
-
-    .order__btn {
-        width: 100%;
-        max-width: 320px;
-        height: 55px;
-        font-size: 16px;
-        margin-top: 0;
-    }
-
-
-    .order__macarons {
-        display: none;
-    }
-
-    /* показываем только верхнюю ягоду */
-    .order__berry--bottom {
-        display: none;
-    }
-
-    .order__berry--top {
-        left: auto;
-        right: 16px;
-        top: -2px;
-        width: 72px;
-    }
-
-    .footer__wrap {
-        display: grid;
-        grid-template-areas:
-      "logo"
-      "phone"
-      "insta"
-      "copy";
-        gap: 40px;
-        justify-items: center; /* центрируем все блоки по горизонтали */
-        text-align: center; /* текст внутри тоже по центру */
-        justify-content: center;
-    }
-
-    .footer__brand {
-        display: contents;
-    }
-
-    /* «разрываем» внутренний flex */
-    .footer__brand .logo {
-        grid-area: logo;
-    }
-
-    .footer__right {
-        grid-area: phone;
-    }
-
-    .footer__insta {
-        grid-area: insta;
-    }
-
-    .footer__brand .footer__copy {
-        grid-area: copy;
-    }
-}
-
-/* --- Адаптив для слайдера Macaroons (1024–1229px) --- */
-@media (max-width: 1229px) {
-    .menu-slider {
-        overflow: visible;
-        position: relative;
-        padding: 0 20px; /* чуть меньше отступы */
-    }
-
-
-
-    .menu-card {
-        max-width: 360px; /* чуть шире — чтобы 2 карточки занимали центр */
-        min-height: 230px;
-        padding: 60px 25px 25px;
-        margin: 0 auto;
-    }
-
-    .menu-photo {
-        width: 150px;
-        height: 115px;
-        top: -38px;
-    }
-
-}
-
-@media screen and (max-width: 1024px) {
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .nav {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav a {
+    white-space: nowrap;
+  }
+
+  .phone {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .main-img img {
+    width: 452px;
+    max-width: 100%;
+  }
+
+  .order__wrap.container {
+    column-gap: 61px;
+  }
+
+  .gift-fab {
+    display: none;
+  }
+
+  /* карточки макарунов */
   .menu-slider {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
+    gap: 100px 30px;
+    justify-items: center;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .menu-card {
+    display: block;
+    max-width: 260px;
+    width: 100%;
+    min-height: 230px;
+    padding: 60px 25px 25px;
+    margin: 0 auto;
+  }
+
+  .menu-photo {
+    width: 150px;
+    height: auto;
+    top: -38px;
   }
 }
 
+
+/* ===================== 768–1023 ===================== */
+@media screen and (max-width: 1023px) {
+  .header .container {
+    justify-content: space-between;
+  }
+
+  .nav {
+    gap: 40px;
+    font-size: 15px;
+  }
+
+  .logo img {
+    max-width: 120px;
+    height: auto;
+  }
+
+  .hero__container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-left {
+    margin-bottom: 301px;
+  }
+
+  .hero-text {
+    margin: 71px 0 38px;
+  }
+
+  .hero-right {
+    position: relative;
+    right: 0;
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(-420px);
+    bottom: -137px;
+  }
+
+  .hero-image {
+    position: relative;
+    max-width: 520px;
+    height: auto;
+  }
+
+  .hero-btn {
+    padding: 22px 41px;
+  }
+
+  .main-top {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .main-info {
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .main-title {
+    font-size: 45px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .main-info-text {
+    width: 100%;
+    max-width: 677px;
+    margin-top: 60px;
+    padding-bottom: 0;
+  }
+
+  .main-img img {
+    width: 400px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-bottom: 88px;
+  }
+
+  .main-bottom {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    justify-items: center;
+  }
+
+  .main-items {
+    text-align: center;
+    max-width: 300px;
+  }
+
+  .circle {
+    margin: 0 auto;
+  }
+
+  .title-products {
+    margin-top: 6px;
+    margin-bottom: 20px;
+  }
+
+  .products-info-text {
+    max-width: 217px;
+  }
+
+  .menu {
+    padding: 120px 106px;
+  }
+
+  .menu-title {
+    font-size: 45px;
+    margin-bottom: 142px;
+  }
+
+  .menu-slider {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 100px 30px;
+    justify-items: center;
+  }
+
+  .menu-card {
+    display: block;
+    max-width: 260px;
+    width: 100%;
+    padding: 70px 20px 28px;
+  }
+
+  .menu-photo {
+    width: 160px;
+    top: -50px;
+  }
+
+  .order {
+    padding: 120px 19px 120px;
+  }
+
+  .order__wrap.container {
+    display: grid;
+    grid-template-columns: 406px 1fr;
+    column-gap: 24px;
+    align-items: end;
+  }
+
+  .order__title {
+    font-size: 45px;
+    max-width: 407px;
+    margin-bottom: 40px;
+  }
+
+  .order__left {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    order: 2;
+    bottom: -90px;
+    justify-self: start;
+  }
+
+  .order__right {
+    order: 1;
+    justify-self: end;
+  }
+
+  .order__text {
+    font-size: 18px;
+    margin-bottom: 48px;
+  }
+
+  .order__form {
+    max-width: 300px;
+  }
+
+  .order__macarons {
+    width: 352px;
+    margin: 0;
+    transform: translateX(-65px);
+  }
+
+  .order__berry--top {
+    top: 73px;
+    left: -74px;
+    width: 72px;
+  }
+
+  .order__berry--bottom {
+    bottom: 0;
+    right: 150px;
+    width: 50px;
+    top: -49px;
+  }
+}
+
+
+/* ===================== до 904 ===================== */
+@media screen and (max-width: 904px) {
+  .phone {
+    display: none;
+  }
+}
+
+
+/* ===================== MOBILE до 767 ===================== */
+@media screen and (max-width: 767px) {
+  .menu_header {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffefef;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .menu_header.open {
+    display: flex;
+  }
+
+  .menu_header ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+  }
+
+  .menu_header a {
+    font-size: 22px;
+    font-weight: 500;
+    color: #3d3d3d;
+    text-decoration: none;
+  }
+
+  .menu_header .close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #3d3d3d;
+  }
+
+  .nav,
+  .phone {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .hero {
+    padding: 40px 0 43px;
+    text-align: center;
+  }
+
+  .hero .container {
+    flex-direction: column;
+  }
+
+  .hero-left {
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .hero-title {
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 24px;
+    width: 100%;
+    max-width: 26ch;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-text {
+    margin: 0 auto 28px;
+  }
+
+  .hero-right {
+    position: relative;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    min-height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    --size: 180px;
+  }
+
+  .hero-image {
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .main_macaroon {
+    padding: 100px 0 100px;
+    text-align: center;
+  }
+
+  .main-top {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .main-info {
+    max-width: 100%;
+  }
+
+  .main-title {
+    margin-bottom: 40px;
+    font-size: 30px;
+    line-height: 1.167;
+    text-align: center;
+  }
+
+  .main-info-text {
+    font-size: 15px;
+    line-height: 1.5;
+    width: 100%;
+    max-width: 330px;
+    padding-bottom: 20px;
+    margin: 0 auto;
+  }
+
+  .main-img img {
+    width: 90%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+  }
+
+  .main-bottom {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 20px;
+    margin-top: 40px;
+  }
+
+  .main-items {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .circle {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 10px;
+  }
+
+  .numbers {
+    font-size: 36px;
+    margin-top: 12px;
+  }
+
+  .title-products {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .products-info-text {
+    font-size: 13px;
+    width: auto;
+  }
+
+  .menu {
+    padding: 100px 0 100px;
+  }
+
+  .menu-title {
+    font-size: 26px;
+    margin-bottom: 70px;
+  }
+
+  /* ВАЖНО: карточки товаров в Angular */
+  .menu-slider {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 90px;
+    justify-items: center;
+    overflow: visible;
+  }
+
+  .menu-card {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    max-width: 260px;
+    width: 100%;
+    padding: 47px 17px 27px;
+  }
+
+  .menu-photo {
+    width: 120px !important;
+    height: auto !important;
+    top: -40px;
+  }
+
+  .menu-name {
+    margin: 49px -22px 26px;
+    font-size: 18px;
+  }
+
+  .menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+  }
+
+  .menu-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.3;
+  }
+
+  .menu-price span {
+    white-space: nowrap;
+  }
+
+  .menu-btn {
+    width: 130px;
+    height: 50px;
+    font-size: 16px;
+    text-align: center;
+    padding: 15px 20px;
+  }
+
+  .order {
+    padding: 100px 0 77px;
+    text-align: center;
+  }
+
+  .order__wrap.container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .order__left {
+    display: none;
+  }
+
+  .order__right {
+    order: 1;
+    width: 95%;
+    max-width: 340px;
+    text-align: center;
+  }
+
+  .order__form {
+    margin: 0 auto;
+  }
+
+  .order__title {
+    margin-bottom: 44px;
+    text-align: left;
+    font-size: 30px;
+  }
+
+  .order__text {
+    margin: 0 auto 35px;
+    max-width: 338px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.437;
+  }
+
+  .order__label {
+    font-size: 16px;
+    margin: 25px 0 15px;
+    text-align: left;
+  }
+
+  .order__btn {
+    width: 100%;
+    max-width: 320px;
+    height: 55px;
+    font-size: 16px;
+    margin-top: 0;
+  }
+
+  .order__macarons,
+  .order__berry--bottom {
+    display: none;
+  }
+
+  .order__berry--top {
+    left: auto;
+    right: 16px;
+    top: -2px;
+    width: 72px;
+  }
+
+  .footer__wrap {
+    display: grid;
+    grid-template-areas:
+            "logo"
+            "phone"
+            "insta"
+            "copy";
+    gap: 40px;
+    justify-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .footer__brand {
+    display: contents;
+  }
+
+  .footer__brand .logo {
+    grid-area: logo;
+  }
+
+  .footer__right {
+    grid-area: phone;
+  }
+
+  .footer__insta {
+    grid-area: insta;
+  }
+
+  .footer__brand .footer__copy {
+    grid-area: copy;
+  }
+}
+
+
+/* ===================== до 600 ===================== */
 @media screen and (max-width: 600px) {
   .menu-slider {
     grid-template-columns: 1fr;
-  }
-}
-
-@media screen and (max-width: 1229px) {
-  .menu-slider {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 100px 30px;
-    padding: 0;
-  }
-}
-
-@media screen and (max-width: 767px) {
-  .menu-slider {
-    grid-template-columns: 1fr;
-    gap: 90px;
-    display: grid;
-    justify-items: center;
   }
 }
